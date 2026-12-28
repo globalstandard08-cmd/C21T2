@@ -59,6 +59,19 @@
         .next-btn:hover { background-color: #059669; }
         
         p { margin-bottom: 10px; }
+        /* Side-by-side Map & Questions */
+.map-question-wrapper { display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; margin: 25px 0; }
+.map-column { flex: 1.2; min-width: 300px; }
+.question-column { flex: 1; min-width: 280px; }
+.map-img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.q-item { margin-bottom: 18px; }
+.q-number { font-weight: bold; color: #1f3a5f; min-width: 35px; display: inline-block; }
+.option-row { display: flex; align-items: center; margin: 4px 0; }
+.option-letter { width: 24px; text-align: center; font-weight: 500; font-size: 14px; }
+.circle-checkbox { appearance: none; width: 18px; height: 18px; border: 1px solid #888; border-radius: 50%; outline: none; cursor: pointer; position: relative; }
+.circle-checkbox:checked { background-color: #1f3a5f; border-color: #1f3a5f; }
+.circle-checkbox:checked::after { content: ''; position: absolute; width: 8px; height: 8px; background: white; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
     </style>
 </head>
 <body>
@@ -156,106 +169,110 @@
 <h2>Questions 15–20</h2>
 <div class="instruction">
     <strong>Label the map below.</strong><br>
-    Write the correct letter, A–I, next to Questions 15–20.
+    Choose the correct letter, A–I.
 </div>
 
-<!-- Map Image Area — Replace "map-image.png" with your actual file name -->
-<div class="map-container">
-    <img src="map-image.png" alt="Map for Questions 15-20" style="max-width: 100%; height: auto; border: 1px solid #ccc;">
-    <p style="text-align:center; font-size:13px; color:#666; margin-top:5px;">Map: Heritage Site Layout</p>
+<div class="map-question-wrapper">
+    <!-- LEFT SIDE: Map -->
+    <div class="map-column">
+        <img src="map-image.png" alt="Map for Questions 15-20" class="map-img">
+        <p style="text-align:center; font-size:13px; color:#666; margin-top:8px;">Map: Heritage Site Layout</p>
+    </div>
+
+    <!-- RIGHT SIDE: Questions 15-20 -->
+    <div class="question-column">
+        <div class="q-item">
+            <span class="q-number">15</span> Exhibition
+            <div class="option-row">
+                <span class="option-letter">A</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="A">
+                <span class="option-letter">B</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="B">
+                <span class="option-letter">C</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="C">
+                <span class="option-letter">D</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="D">
+                <span class="option-letter">E</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="E">
+                <span class="option-letter">F</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="F">
+                <span class="option-letter">G</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="G">
+                <span class="option-letter">H</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="H">
+                <span class="option-letter">I</span><input type="checkbox" class="circle-checkbox" data-q="15" data-val="I">
+            </div>
+        </div>
+
+        <div class="q-item">
+            <span class="q-number">16</span> Baths
+            <div class="option-row">
+                <span class="option-letter">A</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="A">
+                <span class="option-letter">B</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="B">
+                <span class="option-letter">C</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="C">
+                <span class="option-letter">D</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="D">
+                <span class="option-letter">E</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="E">
+                <span class="option-letter">F</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="F">
+                <span class="option-letter">G</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="G">
+                <span class="option-letter">H</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="H">
+                <span class="option-letter">I</span><input type="checkbox" class="circle-checkbox" data-q="16" data-val="I">
+            </div>
+        </div>
+
+        <div class="q-item">
+            <span class="q-number">17</span> Tools
+            <div class="option-row">
+                <span class="option-letter">A</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="A">
+                <span class="option-letter">B</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="B">
+                <span class="option-letter">C</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="C">
+                <span class="option-letter">D</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="D">
+                <span class="option-letter">E</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="E">
+                <span class="option-letter">F</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="F">
+                <span class="option-letter">G</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="G">
+                <span class="option-letter">H</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="H">
+                <span class="option-letter">I</span><input type="checkbox" class="circle-checkbox" data-q="17" data-val="I">
+            </div>
+        </div>
+
+        <div class="q-item">
+            <span class="q-number">18</span> Vehicles
+            <div class="option-row">
+                <span class="option-letter">A</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="A">
+                <span class="option-letter">B</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="B">
+                <span class="option-letter">C</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="C">
+                <span class="option-letter">D</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="D">
+                <span class="option-letter">E</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="E">
+                <span class="option-letter">F</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="F">
+                <span class="option-letter">G</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="G">
+                <span class="option-letter">H</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="H">
+                <span class="option-letter">I</span><input type="checkbox" class="circle-checkbox" data-q="18" data-val="I">
+            </div>
+        </div>
+
+        <div class="q-item">
+            <span class="q-number">19</span> Ponies
+            <div class="option-row">
+                <span class="option-letter">A</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="A">
+                <span class="option-letter">B</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="B">
+                <span class="option-letter">C</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="C">
+                <span class="option-letter">D</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="D">
+                <span class="option-letter">E</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="E">
+                <span class="option-letter">F</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="F">
+                <span class="option-letter">G</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="G">
+                <span class="option-letter">H</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="H">
+                <span class="option-letter">I</span><input type="checkbox" class="circle-checkbox" data-q="19" data-val="I">
+            </div>
+        </div>
+
+        <div class="q-item">
+            <span class="q-number">20</span> Education centre
+            <div class="option-row">
+                <span class="option-letter">A</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="A">
+                <span class="option-letter">B</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="B">
+                <span class="option-letter">C</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="C">
+                <span class="option-letter">D</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="D">
+                <span class="option-letter">E</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="E">
+                <span class="option-letter">F</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="F">
+                <span class="option-letter">G</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="G">
+                <span class="option-letter">H</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="H">
+                <span class="option-letter">I</span><input type="checkbox" class="circle-checkbox" data-q="20" data-val="I">
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- Fixed Table — Matches Original Format -->
-<table class="match-table">
-    <thead>
-        <tr>
-            <th></th>
-            <th>A</th>
-            <th>B</th>
-            <th>C</th>
-            <th>D</th>
-            <th>E</th>
-            <th>F</th>
-            <th>G</th>
-            <th>H</th>
-            <th>I</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>15</strong> Exhibition</td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
-        </tr>
-        <tr>
-            <td><strong>16</strong> Baths</td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
-        </tr>
-        <tr>
-            <td><strong>17</strong> Tools</td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
-        </tr>
-        <tr>
-            <td><strong>18</strong> Vehicles</td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
-        </tr>
-        <tr>
-            <td><strong>19</strong> Ponies</td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
-        </tr>
-        <tr>
-            <td><strong>20</strong> Education centre</td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-            <td><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
-        </tr>
-    </tbody>
-</table>
 
 
 <!-- Question Status Indicator Bar -->
@@ -294,17 +311,9 @@ function updateStatus() {
         if (!btn) continue;
         let isAnswered = false;
         
-        // Check for checkbox questions (11-14)
-        if (q >= 11 && q <= 14) {
-            const checked = document.querySelectorAll(`input[type="checkbox"][data-q="${q}"]:checked`);
-            isAnswered = checked.length > 0;
-        }
-        // Check for letter input questions (15-20)
-        else {
-            const input = document.querySelector(`.letter-input[data-q="${q}"]`);
-            const val = input ? input.value.trim() : '';
-            isAnswered = val !== '';
-        }
+        // Check if any option is selected for this question
+        const checked = document.querySelectorAll(`input.circle-checkbox[data-q="${q}"]:checked`);
+        isAnswered = checked.length > 0;
         
         btn.classList.toggle('answered', isAnswered);
     }
@@ -476,8 +485,8 @@ function clearAll() {
     }
     localStorage.removeItem(`${passageId}_highlights`);
     
-    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-    document.querySelectorAll('.letter-input').forEach(i => i.value = '');
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.querySelectorAll('input.circle-checkbox').forEach(cb => cb.checked = false);
     document.querySelectorAll('.highlight').forEach(h => {
         h.parentNode.replaceChild(document.createTextNode(h.textContent), h);
         h.parentNode.normalize();
@@ -515,6 +524,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     updateStatus();
+    // Load map question selections (15-20)
+    for (let q = 15; q <= 20; q++) {
+        const saved = localStorage.getItem(`${STORAGE_KEY}_q${q}`);
+        document.querySelectorAll(`input.circle-checkbox[data-q="${q}"]`).forEach(cb => {
+            cb.checked = (saved === cb.dataset.val);
+            cb.addEventListener('change', () => {
+                // Auto-deselect others when one is chosen
+                document.querySelectorAll(`input.circle-checkbox[data-q="${q}"]`).forEach(other => {
+                    if (other !== cb) other.checked = false;
+                });
+                localStorage.setItem(`${STORAGE_KEY}_q${q}`, cb.checked ? cb.dataset.val : '');
+                updateStatus();
+            });
+        });
+    }
     loadHighlights();
 });
 </script>
