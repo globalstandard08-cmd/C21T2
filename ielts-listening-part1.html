@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening — Part 1 — Courses</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #f4f6f9; padding: 20px; line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+        .header-bar { background-color: #1f3a5f; color: white; padding: 15px 25px; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .content { padding: 25px 30px; }
+        h2 { color: #1f3a5f; margin: 0 0 20px; font-size: 22px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+        .instruction { background-color: #f8fbfe; border-left: 4px solid #1f3a5f; padding: 15px; margin-bottom: 25px; border-radius: 4px; font-weight: 500; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        table th, table td { border: 1px solid #ccc; padding: 12px 15px; text-align: left; vertical-align: middle; }
+        table th { background-color: #f0f4f8; font-weight: bold; color: #1f3a5f; }
+        .answer-input { width: 140px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; outline: none; transition: border-color 0.2s; }
+        .answer-input:focus { border-color: #1f3a5f; box-shadow: 0 0 0 2px rgba(31,58,95,0.15); }
+        
+        .highlight { background-color: #ffd700; padding: 2px 4px; border-radius: 2px; cursor: pointer; display: inline; position: relative; transition: background-color 0.2s; }
+        .highlight:hover { background-color: #ffeb3b; }
+        .note-marker { position: absolute; top: -8px; right: -8px; width: 18px; height: 18px; background: #1f3a5f; color: white; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; z-index: 10; }
+        .context-menu { position: absolute; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); z-index: 9999; display: none; min-width: 180px; }
+        .context-menu div { padding: 10px 14px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+        .context-menu div:last-child { border-bottom: none; }
+        .context-menu div:hover { background: #f0f0f0; }
+        .note-box { position: absolute; width: 260px; min-height: 80px; background: #fffde7; border: 1px solid #f9d423; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); z-index: 9990; display: none; }
+        .note-header { background: #f9d423; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: move; display: flex; justify-content: space-between; align-items: center; color: #333; }
+        .note-close { cursor: pointer; font-weight: bold; font-size: 16px; line-height: 1; }
+        .note-textarea { width: 100%; min-height: 60px; border: none; padding: 10px; font-size: 14px; resize: vertical; background: transparent; outline: none; }
+        
+        .question-status { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 30px 0 15px; padding: 12px 15px; background: #f0f2f5; border-radius: 4px; border: 1px solid #d0d5dd; }
+        .part-label { font-size: 11px; font-weight: 600; color: #1f3a5f; margin-right: 4px; margin-left: 8px; }
+        .q-indicator { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 3px; border: 1px solid #ddd; background: #e5e7eb; color: #333; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+        .q-indicator.answered { background: #10b981; color: white; border-color: #10b981; }
+        
+        .clear-btn { background-color: #dc2626; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .clear-btn:hover { background-color: #b91c1c; }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
+        .back-main-btn { background-color: #6b7280; color: white; border: none; padding: 10px 18px; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; }
+        .back-main-btn:hover { background-color: #4b5563; }
+        .next-btn { background-color: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; }
+        .next-btn:hover { background-color: #059669; }
+        
+        ul { margin-left: 25px; margin-bottom: 20px; line-height: 1.8; }
+        p { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <!-- Context Menu & Note Box -->
+    <div class="context-menu" id="contextMenu">
+        <div id="menuHighlight">🖍️ Highlight</div>
+        <div id="menuAddNote">📝 Add Note</div>
+        <div id="menuRemove">❌ Remove Highlight & Note</div>
+    </div>
+    <div class="note-box" id="noteBox">
+        <div class="note-header" id="noteDragHandle">
+            <span>📝 Note</span>
+            <span class="note-close" id="noteClose">×</span>
+        </div>
+        <textarea class="note-textarea" id="noteText" placeholder="Type your note here…"></textarea>
+    </div>
+
+    <div class="container">
+        <div class="header-bar">
+            <span>LISTENING — Part 1 — Courses</span>
+            <span style="font-size:15px; opacity:0.9;">Exam Mode</span>
+        </div>
+        <div class="content" id="passageArea">
+
+<h2>Questions 1–10</h2>
+<div class="instruction">
+    <strong>Complete the table below.</strong><br>
+    Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Date</th>
+            <th>Cost</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vietnamese food</td>
+            <td><input type="text" class="answer-input" data-q="1" autocomplete="off" spellcheck="false"></td>
+            <td>£59</td>
+            <td>It provides information on the use of herbs.<br>There are no places at present.</td>
+        </tr>
+        <tr>
+            <td>Bread making</td>
+            <td>20 March</td>
+            <td>£<input type="text" class="answer-input" data-q="2" autocomplete="off" spellcheck="false"></td>
+            <td>There is also an extra charge for ingredients.<br>Participants make white bread, sourdough and <input type="text" class="answer-input" data-q="3" autocomplete="off" spellcheck="false"></td>
+        </tr>
+        <tr>
+            <td>Face massage</td>
+            <td>23 February</td>
+            <td>£35</td>
+            <td>The teacher trained in <input type="text" class="answer-input" data-q="4" autocomplete="off" spellcheck="false"><br>Bring a <input type="text" class="answer-input" data-q="5" autocomplete="off" spellcheck="false"></td>
+        </tr>
+        <tr>
+            <td>Candle making</td>
+            <td><input type="text" class="answer-input" data-q="6" autocomplete="off" spellcheck="false"></td>
+            <td>£52</td>
+            <td>Only <input type="text" class="answer-input" data-q="7" autocomplete="off" spellcheck="false"> ingredients are used.<br>The candles can be used as presents.</td>
+        </tr>
+        <tr>
+            <td>Silk painting</td>
+            <td>18 May</td>
+            <td>£<input type="text" class="answer-input" data-q="8" autocomplete="off" spellcheck="false"></td>
+            <td>Bring an apron or old <input type="text" class="answer-input" data-q="9" autocomplete="off" spellcheck="false"></td>
+        </tr>
+        <tr>
+            <td>DIY for beginners</td>
+            <td>24 February</td>
+            <td>£125</td>
+            <td>Learn how to:<br>• use a drill, saw and <input type="text" class="answer-input" data-q="10" autocomplete="off" spellcheck="false"><br>• put up a shelf.</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Question Status Indicator Bar -->
+<div class="question-status">
+    <span class="part-label">Part 1</span>
+    <div class="q-indicator" data-q="1">1</div>
+    <div class="q-indicator" data-q="2">2</div>
+    <div class="q-indicator" data-q="3">3</div>
+    <div class="q-indicator" data-q="4">4</div>
+    <div class="q-indicator" data-q="5">5</div>
+    <div class="q-indicator" data-q="6">6</div>
+    <div class="q-indicator" data-q="7">7</div>
+    <div class="q-indicator" data-q="8">8</div>
+    <div class="q-indicator" data-q="9">9</div>
+    <div class="q-indicator" data-q="10">10</div>
+</div>
+
+<button class="clear-btn" onclick="clearAll()">🗑️ Clear All Answers & Highlights</button>
+<div class="nav-container">
+    <a href="index.html" class="back-main-btn">← Home</a>
+    <a href="#" class="next-btn">Next →</a>
+</div>
+
+        </div>
+    </div>
+<script>
+const STORAGE_KEY = 'IELTS_Listening_Part1';
+const passageId = 'listening-part1';
+let currentRange = null;
+let activeHighlight = null;
+
+// Update navigation bar shading when answers are filled
+function updateStatus() {
+    for (let q = 1; q <= 10; q++) {
+        const btn = document.querySelector(`.q-indicator[data-q="${q}"]`);
+        if (!btn) continue;
+        const input = document.querySelector(`.answer-input[data-q="${q}"]`);
+        const val = input ? input.value.trim() : '';
+        btn.classList.toggle('answered', val !== '');
+    }
+}
+
+// Save answers to localStorage
+function saveAnswer(q, val) {
+    localStorage.setItem(`${STORAGE_KEY}_q${q}`, val);
+    updateStatus();
+}
+
+// Save highlights & notes
+function saveHighlights() {
+    const highlights = document.querySelectorAll('#passageArea .highlight');
+    const data = Array.from(highlights).map(h => ({
+        outerHTML: h.outerHTML,
+        note: h.getAttribute('data-note') || ''
+    }));
+    localStorage.setItem(`${passageId}_highlights`, JSON.stringify(data));
+}
+
+// Load highlights & notes from localStorage
+function loadHighlights() {
+    const saved = localStorage.getItem(`${passageId}_highlights`);
+    if (!saved) return;
+    try {
+        const data = JSON.parse(saved);
+        data.forEach(item => {
+            const temp = document.createElement('div');
+            temp.innerHTML = item.outerHTML;
+            const hl = temp.firstElementChild;
+            if (hl) {
+                hl.setAttribute('data-note', item.note);
+                // We'd need a proper restore method — basic version keeps it simple
+            }
+        });
+    } catch {}
+}
+
+// Check if selected text is in allowed area
+function isSelectionValid(sel) {
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) return false;
+    try {
+        const r = sel.getRangeAt(0);
+        const p = r.commonAncestorContainer.nodeType === Node.TEXT_NODE
+            ? r.commonAncestorContainer.parentElement : r.commonAncestorContainer;
+        const inArea = document.getElementById('passageArea').contains(p);
+        const inInput = p.closest('input,textarea,button,select,.context-menu,.note-box');
+        return inArea && !inInput;
+    } catch { return false; }
+}
+
+// Note box setup
+const noteBox = document.getElementById('noteBox');
+const noteText = document.getElementById('noteText');
+const noteClose = document.getElementById('noteClose');
+let isDraggingNote = false, offsetX = 0, offsetY = 0;
+
+noteClose.addEventListener('click', () => { noteBox.style.display = 'none'; activeHighlight = null; });
+noteText.addEventListener('input', () => {
+    if (activeHighlight) {
+        activeHighlight.setAttribute('data-note', noteText.value);
+        saveHighlights();
+    }
+});
+
+// Drag note box
+document.addEventListener('mousedown', e => {
+    if (!e.target.closest('.note-header')) return;
+    isDraggingNote = true;
+    const rc = noteBox.getBoundingClientRect();
+    offsetX = e.clientX - rc.left;
+    offsetY = e.clientY - rc.top;
+});
+document.addEventListener('mousemove', e => {
+    if (!isDraggingNote) return;
+    noteBox.style.left = (e.clientX - offsetX) + 'px';
+    noteBox.style.top = (e.clientY - offsetY) + 'px';
+});
+document.addEventListener('mouseup', () => isDraggingNote = false);
+
+// Context menu
+const ctxMenu = document.getElementById('contextMenu');
+document.addEventListener('contextmenu', e => {
+    const sel = window.getSelection();
+    const targetHl = e.target.closest('.highlight');
+    ctxMenu.style.display = 'none';
+    if (targetHl) {
+        e.preventDefault();
+        activeHighlight = targetHl;
+        const rc = targetHl.getBoundingClientRect();
+        ctxMenu.style.left = (rc.left + window.scrollX) + 'px';
+        ctxMenu.style.top = (rc.bottom + window.scrollY + 5) + 'px';
+        ctxMenu.style.display = 'block';
+        currentRange = null;
+    } else if (isSelectionValid(sel)) {
+        e.preventDefault();
+        currentRange = sel.getRangeAt(0).cloneRange();
+        const rc = currentRange.getBoundingClientRect();
+        ctxMenu.style.left = (rc.left + window.scrollX) + 'px';
+        ctxMenu.style.top = (rc.bottom + window.scrollY + 5) + 'px';
+        ctxMenu.style.display = 'block';
+        activeHighlight = null;
+    }
+});
+document.addEventListener('click', e => { if (!ctxMenu.contains(e.target)) ctxMenu.style.display = 'none'; });
+
+// Highlight selected text
+document.getElementById('menuHighlight').addEventListener('click', () => {
+    if (!currentRange) return;
+    try {
+        const sp = document.createElement('span');
+        sp.className = 'highlight';
+        sp.textContent = currentRange.toString();
+        currentRange.deleteContents();
+        currentRange.insertNode(sp);
+        window.getSelection().removeAllRanges();
+        saveHighlights();
+    } catch { alert('⚠️ Select smaller text please.'); }
+    ctxMenu.style.display = 'none';
+});
+
+// Add note to highlighted text
+document.getElementById('menuAddNote').addEventListener('click', () => {
+    ctxMenu.style.display = 'none';
+    if (!activeHighlight) {
+        if (!currentRange) return;
+        try {
+            const sp = document.createElement('span');
+            sp.className = 'highlight';
+            sp.textContent = currentRange.toString();
+            currentRange.deleteContents();
+            currentRange.insertNode(sp);
+            activeHighlight = sp;
+            window.getSelection().removeAllRanges();
+            saveHighlights();
+        } catch { alert('⚠️ Select smaller text please.'); return; }
+    }
+    if (!activeHighlight.querySelector('.note-marker')) {
+        const m = document.createElement('span');
+        m.className = 'note-marker';
+        m.textContent = '!';
+        activeHighlight.appendChild(m);
+    }
+    const rc = activeHighlight.getBoundingClientRect();
+    noteBox.style.left = (rc.right + window.scrollX + 10) + 'px';
+    noteBox.style.top = (rc.top + window.scrollY) + 'px';
+    noteBox.style.display = 'block';
+    noteText.value = activeHighlight.getAttribute('data-note') || '';
+    noteText.focus();
+});
+
+// Remove highlight & note
+document.getElementById('menuRemove').addEventListener('click', () => {
+    ctxMenu.style.display = 'none';
+    noteBox.style.display = 'none';
+    if (!activeHighlight) return;
+    activeHighlight.parentNode.replaceChild(
+        document.createTextNode(activeHighlight.textContent),
+        activeHighlight
+    );
+    activeHighlight.parentNode.normalize();
+    activeHighlight = null;
+    saveHighlights();
+});
+
+// Clear all answers and highlights
+function clearAll() {
+    if (!confirm('⚠️ Clear all answers and highlights? This cannot be undone.')) return;
+    for (let q = 1; q <= 10; q++) {
+        localStorage.removeItem(`${STORAGE_KEY}_q${q}`);
+    }
+    localStorage.removeItem(`${passageId}_highlights`);
+    document.querySelectorAll('.answer-input').forEach(i => i.value = '');
+    document.querySelectorAll('.highlight').forEach(h => {
+        h.parentNode.replaceChild(document.createTextNode(h.textContent), h);
+        h.parentNode.normalize();
+    });
+    noteBox.style.display = 'none';
+    updateStatus();
+}
+
+// Load saved data on page ready
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.answer-input').forEach(inp => {
+        const q = inp.dataset.q;
+        inp.value = localStorage.getItem(`${STORAGE_KEY}_q${q}`) || '';
+        inp.addEventListener('input', () => {
+            saveAnswer(q, inp.value);
+        });
+    });
+    updateStatus();
+    loadHighlights();
+});
+</script>
+</body>
+</html>
