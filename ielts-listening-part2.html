@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening — Part 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #f4f6f9; padding: 20px; line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+        .header-bar { background-color: #1f3a5f; color: white; padding: 15px 25px; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .content { padding: 25px 30px; }
+        h2 { color: #1f3a5f; margin: 0 0 20px; font-size: 22px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+        .instruction { background-color: #f8fbfe; border-left: 4px solid #1f3a5f; padding: 15px; margin-bottom: 25px; border-radius: 4px; font-weight: 500; }
+        
+        /* Multiple Choice */
+        .q-group { margin-bottom: 30px; }
+        .q-row { display: flex; align-items: flex-start; margin: 10px 0; gap: 10px; }
+        .q-label { min-width: 35px; font-weight: bold; color: #1f3a5f; }
+        .option-label { min-width: 25px; font-weight: 500; }
+        input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; margin-right: 8px; }
+        
+        /* Map & Matching */
+        .map-container { text-align: center; margin: 25px 0; }
+        .map-placeholder { border: 1px solid #ccc; background: #fafafa; padding: 20px; min-height: 300px; display: flex; align-items: center; justify-content: center; color: #666; }
+        .match-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .match-table th, .match-table td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        .match-table th { background-color: #f0f4f8; font-weight: bold; color: #1f3a5f; }
+        .match-table td:first-child { text-align: left; font-weight: 500; background: #f9fafb; }
+        .letter-input { width: 50px; padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; text-align: center; text-transform: uppercase; outline: none; }
+        .letter-input:focus { border-color: #1f3a5f; box-shadow: 0 0 0 2px rgba(31,58,95,0.15); }
+        
+        /* Highlight & Notes */
+        .highlight { background-color: #ffd700; padding: 2px 4px; border-radius: 2px; cursor: pointer; display: inline; position: relative; transition: background-color 0.2s; }
+        .highlight:hover { background-color: #ffeb3b; }
+        .note-marker { position: absolute; top: -8px; right: -8px; width: 18px; height: 18px; background: #1f3a5f; color: white; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; z-index: 10; }
+        .context-menu { position: absolute; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); z-index: 9999; display: none; min-width: 180px; }
+        .context-menu div { padding: 10px 14px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+        .context-menu div:last-child { border-bottom: none; }
+        .context-menu div:hover { background: #f0f0f0; }
+        .note-box { position: absolute; width: 260px; min-height: 80px; background: #fffde7; border: 1px solid #f9d423; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); z-index: 9990; display: none; }
+        .note-header { background: #f9d423; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: move; display: flex; justify-content: space-between; align-items: center; color: #333; }
+        .note-close { cursor: pointer; font-weight: bold; font-size: 16px; line-height: 1; }
+        .note-textarea { width: 100%; min-height: 60px; border: none; padding: 10px; font-size: 14px; resize: vertical; background: transparent; outline: none; }
+        
+        /* Navigation Bar */
+        .question-status { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 30px 0 15px; padding: 12px 15px; background: #f0f2f5; border-radius: 4px; border: 1px solid #d0d5dd; }
+        .part-label { font-size: 11px; font-weight: 600; color: #1f3a5f; margin-right: 4px; margin-left: 8px; }
+        .q-indicator { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 3px; border: 1px solid #ddd; background: #e5e7eb; color: #333; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+        .q-indicator.answered { background: #10b981; color: white; border-color: #10b981; }
+        
+        .clear-btn { background-color: #dc2626; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .clear-btn:hover { background-color: #b91c1c; }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
+        .back-btn { background-color: #6b7280; color: white; border: none; padding: 10px 18px; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; }
+        .back-btn:hover { background-color: #4b5563; }
+        .next-btn { background-color: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; }
+        .next-btn:hover { background-color: #059669; }
+        
+        p { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <!-- Context Menu & Note Box -->
+    <div class="context-menu" id="contextMenu">
+        <div id="menuHighlight">🖍️ Highlight</div>
+        <div id="menuAddNote">📝 Add Note</div>
+        <div id="menuRemove">❌ Remove Highlight & Note</div>
+    </div>
+    <div class="note-box" id="noteBox">
+        <div class="note-header" id="noteDragHandle">
+            <span>📝 Note</span>
+            <span class="note-close" id="noteClose">×</span>
+        </div>
+        <textarea class="note-textarea" id="noteText" placeholder="Type your note here…"></textarea>
+    </div>
+
+    <div class="container">
+        <div class="header-bar">
+            <span>LISTENING — Part 2</span>
+            <span style="font-size:15px; opacity:0.9;">Exam Mode</span>
+        </div>
+        <div class="content" id="passageArea">
+
+<!-- Questions 11-12 -->
+<div class="q-group">
+    <h2>Questions 11–14</h2>
+    <div class="instruction">
+        <strong>Choose TWO letters, A–E.</strong>
+    </div>
+    <p><strong>Which TWO pieces of advice are given about the Marsden Coastal Walk?</strong></p>
+    
+    <div class="q-row">
+        <span class="q-label">11, 12</span>
+        <div style="flex:1;">
+            <div class="q-row">
+                <span class="option-label">A</span>
+                <input type="checkbox" data-q="11" data-val="A"> Step for lunch in an ancient town.
+            </div>
+            <div class="q-row">
+                <span class="option-label">B</span>
+                <input type="checkbox" data-q="11" data-val="B"> Don't miss the ruins of a certain building.
+            </div>
+            <div class="q-row">
+                <span class="option-label">C</span>
+                <input type="checkbox" data-q="11" data-val="C"> Catch a boat to the start of this walk.
+            </div>
+            <div class="q-row">
+                <span class="option-label">D</span>
+                <input type="checkbox" data-q="11" data-val="D"> Be careful of the steep and rocky paths.
+            </div>
+            <div class="q-row">
+                <span class="option-label">E</span>
+                <input type="checkbox" data-q="11" data-val="E"> Don't worry about getting lost.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Questions 13-14 -->
+<div class="q-group">
+    <div class="instruction">
+        <strong>Choose TWO letters, A–E.</strong>
+    </div>
+    <p><strong>Which TWO things are said about the Melby Heritage Walk?</strong></p>
+    
+    <div class="q-row">
+        <span class="q-label">13, 14</span>
+        <div style="flex:1;">
+            <div class="q-row">
+                <span class="option-label">A</span>
+                <input type="checkbox" data-q="13" data-val="A"> This walk is mostly downhill.
+            </div>
+            <div class="q-row">
+                <span class="option-label">B</span>
+                <input type="checkbox" data-q="13" data-val="B"> The paths can get busy during the day.
+            </div>
+            <div class="q-row">
+                <span class="option-label">C</span>
+                <input type="checkbox" data-q="13" data-val="C"> This is a circular walk.
+            </div>
+            <div class="q-row">
+                <span class="option-label">D</span>
+                <input type="checkbox" data-q="13" data-val="D"> A tower stands on the site of an older structure.
+            </div>
+            <div class="q-row">
+                <span class="option-label">E</span>
+                <input type="checkbox" data-q="13" data-val="E"> There are far-reaching views the whole way.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Questions 15-20 -->
+<h2>Questions 15–20</h2>
+<div class="instruction">
+    <strong>Label the map below.</strong><br>
+    Write the correct letter, A–I, next to Questions 15–20.
+</div>
+
+<div class="map-container">
+    <div class="map-placeholder">
+        Map area — A to I locations<br>
+        (Engine house, Main visitor centre, Ticket office, Car park, etc.)
+    </div>
+</div>
+
+<table class="match-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>15 Exhibition</td>
+            <td colspan="9" style="text-align:left;"><input type="text" class="letter-input" data-q="15" autocomplete="off" maxlength="1"></td>
+        </tr>
+        <tr>
+            <td>16 Baths</td>
+            <td colspan="9" style="text-align:left;"><input type="text" class="letter-input" data-q="16" autocomplete="off" maxlength="1"></td>
+        </tr>
+        <tr>
+            <td>17 Tools</td>
+            <td colspan="9" style="text-align:left;"><input type="text" class="letter-input" data-q="17" autocomplete="off" maxlength="1"></td>
+        </tr>
+        <tr>
+            <td>18 Vehicles</td>
+            <td colspan="9" style="text-align:left;"><input type="text" class="letter-input" data-q="18" autocomplete="off" maxlength="1"></td>
+        </tr>
+        <tr>
+            <td>19 Ponies</td>
+            <td colspan="9" style="text-align:left;"><input type="text" class="letter-input" data-q="19" autocomplete="off" maxlength="1"></td>
+        </tr>
+        <tr>
+            <td>20 Education centre</td>
+            <td colspan="9" style="text-align:left;"><input type="text" class="letter-input" data-q="20" autocomplete="off" maxlength="1"></td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Question Status Indicator Bar -->
+<div class="question-status">
+    <span class="part-label">Part 2</span>
+    <div class="q-indicator" data-q="11">11</div>
+    <div class="q-indicator" data-q="12">12</div>
+    <div class="q-indicator" data-q="13">13</div>
+    <div class="q-indicator" data-q="14">14</div>
+    <div class="q-indicator" data-q="15">15</div>
+    <div class="q-indicator" data-q="16">16</div>
+    <div class="q-indicator" data-q="17">17</div>
+    <div class="q-indicator" data-q="18">18</div>
+    <div class="q-indicator" data-q="19">19</div>
+    <div class="q-indicator" data-q="20">20</div>
+</div>
+
+<button class="clear-btn" onclick="clearAll()">🗑️ Clear All Answers & Highlights</button>
+<div class="nav-container">
+    <a href="ielts-listening-part1.html" class="back-btn">← Part 1</a>
+    <a href="ielts-listening-part3.html" class="next-btn">Part 3 →</a>
+</div>
+
+        </div>
+    </div>
+<script>
+const STORAGE_KEY = 'IELTS_Listening_Part2';
+const passageId = 'listening-part2';
+let currentRange = null;
+let activeHighlight = null;
+
+// Update navigation bar shading
+function updateStatus() {
+    for (let q = 11; q <= 20; q++) {
+        const btn = document.querySelector(`.q-indicator[data-q="${q}"]`);
+        if (!btn) continue;
+        let isAnswered = false;
+        
+        // Check for checkbox questions (11-14)
+        if (q >= 11 && q <= 14) {
+            const checked = document.querySelectorAll(`input[type="checkbox"][data-q="${q}"]:checked`);
+            isAnswered = checked.length > 0;
+        }
+        // Check for letter input questions (15-20)
+        else {
+            const input = document.querySelector(`.letter-input[data-q="${q}"]`);
+            const val = input ? input.value.trim() : '';
+            isAnswered = val !== '';
+        }
+        
+        btn.classList.toggle('answered', isAnswered);
+    }
+}
+
+// Save checkbox answers
+function saveCheckbox(q, val, isChecked) {
+    let selections = [];
+    document.querySelectorAll(`input[type="checkbox"][data-q="${q}"]:checked`).forEach(cb => {
+        selections.push(cb.dataset.val);
+    });
+    localStorage.setItem(`${STORAGE_KEY}_q${q}`, selections.join(','));
+    updateStatus();
+}
+
+// Save letter input answers
+function saveAnswer(q, val) {
+    localStorage.setItem(`${STORAGE_KEY}_q${q}`, val.toUpperCase());
+    updateStatus();
+}
+
+// Save highlights & notes
+function saveHighlights() {
+    const highlights = document.querySelectorAll('#passageArea .highlight');
+    const data = Array.from(highlights).map(h => ({
+        outerHTML: h.outerHTML,
+        note: h.getAttribute('data-note') || ''
+    }));
+    localStorage.setItem(`${passageId}_highlights`, JSON.stringify(data));
+}
+
+// Load highlights
+function loadHighlights() {
+    // Basic placeholder — highlights restore on next full implementation
+}
+
+// Check if text selection is valid
+function isSelectionValid(sel) {
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) return false;
+    try {
+        const r = sel.getRangeAt(0);
+        const p = r.commonAncestorContainer.nodeType === Node.TEXT_NODE
+            ? r.commonAncestorContainer.parentElement : r.commonAncestorContainer;
+        const inArea = document.getElementById('passageArea').contains(p);
+        const inInput = p.closest('input,textarea,button,select,.context-menu,.note-box');
+        return inArea && !inInput;
+    } catch { return false; }
+}
+
+// Note box setup
+const noteBox = document.getElementById('noteBox');
+const noteText = document.getElementById('noteText');
+const noteClose = document.getElementById('noteClose');
+let isDraggingNote = false, offsetX = 0, offsetY = 0;
+
+noteClose.addEventListener('click', () => { noteBox.style.display = 'none'; activeHighlight = null; });
+noteText.addEventListener('input', () => {
+    if (activeHighlight) {
+        activeHighlight.setAttribute('data-note', noteText.value);
+        saveHighlights();
+    }
+});
+
+// Drag note box
+document.addEventListener('mousedown', e => {
+    if (!e.target.closest('.note-header')) return;
+    isDraggingNote = true;
+    const rc = noteBox.getBoundingClientRect();
+    offsetX = e.clientX - rc.left;
+    offsetY = e.clientY - rc.top;
+});
+document.addEventListener('mousemove', e => {
+    if (!isDraggingNote) return;
+    noteBox.style.left = (e.clientX - offsetX) + 'px';
+    noteBox.style.top = (e.clientY - offsetY) + 'px';
+});
+document.addEventListener('mouseup', () => isDraggingNote = false);
+
+// Context menu
+const ctxMenu = document.getElementById('contextMenu');
+document.addEventListener('contextmenu', e => {
+    const sel = window.getSelection();
+    const targetHl = e.target.closest('.highlight');
+    ctxMenu.style.display = 'none';
+    if (targetHl) {
+        e.preventDefault();
+        activeHighlight = targetHl;
+        const rc = targetHl.getBoundingClientRect();
+        ctxMenu.style.left = (rc.left + window.scrollX) + 'px';
+        ctxMenu.style.top = (rc.bottom + window.scrollY + 5) + 'px';
+        ctxMenu.style.display = 'block';
+        currentRange = null;
+    } else if (isSelectionValid(sel)) {
+        e.preventDefault();
+        currentRange = sel.getRangeAt(0).cloneRange();
+        const rc = currentRange.getBoundingClientRect();
+        ctxMenu.style.left = (rc.left + window.scrollX) + 'px';
+        ctxMenu.style.top = (rc.bottom + window.scrollY + 5) + 'px';
+        ctxMenu.style.display = 'block';
+        activeHighlight = null;
+    }
+});
+document.addEventListener('click', e => { if (!ctxMenu.contains(e.target)) ctxMenu.style.display = 'none'; });
+
+// Highlight text
+document.getElementById('menuHighlight').addEventListener('click', () => {
+    if (!currentRange) return;
+    try {
+        const sp = document.createElement('span');
+        sp.className = 'highlight';
+        sp.textContent = currentRange.toString();
+        currentRange.deleteContents();
+        currentRange.insertNode(sp);
+        window.getSelection().removeAllRanges();
+        saveHighlights();
+    } catch { alert('⚠️ Select smaller text please.'); }
+    ctxMenu.style.display = 'none';
+});
+
+// Add note
+document.getElementById('menuAddNote').addEventListener('click', () => {
+    ctxMenu.style.display = 'none';
+    if (!activeHighlight) {
+        if (!currentRange) return;
+        try {
+            const sp = document.createElement('span');
+            sp.className = 'highlight';
+            sp.textContent = currentRange.toString();
+            currentRange.deleteContents();
+            currentRange.insertNode(sp);
+            activeHighlight = sp;
+            window.getSelection().removeAllRanges();
+            saveHighlights();
+        } catch { alert('⚠️ Select smaller text please.'); return; }
+    }
+    if (!activeHighlight.querySelector('.note-marker')) {
+        const m = document.createElement('span');
+        m.className = 'note-marker';
+        m.textContent = '!';
+        activeHighlight.appendChild(m);
+    }
+    const rc = activeHighlight.getBoundingClientRect();
+    noteBox.style.left = (rc.right + window.scrollX + 10) + 'px';
+    noteBox.style.top = (rc.top + window.scrollY) + 'px';
+    noteBox.style.display = 'block';
+    noteText.value = activeHighlight.getAttribute('data-note') || '';
+    noteText.focus();
+});
+
+// Remove highlight & note
+document.getElementById('menuRemove').addEventListener('click', () => {
+    ctxMenu.style.display = 'none';
+    noteBox.style.display = 'none';
+    if (!activeHighlight) return;
+    activeHighlight.parentNode.replaceChild(
+        document.createTextNode(activeHighlight.textContent),
+        activeHighlight
+    );
+    activeHighlight.parentNode.normalize();
+    activeHighlight = null;
+    saveHighlights();
+});
+
+// Clear all
+function clearAll() {
+    if (!confirm('⚠️ Clear all answers and highlights? This cannot be undone.')) return;
+    for (let q = 11; q <= 20; q++) {
+        localStorage.removeItem(`${STORAGE_KEY}_q${q}`);
+    }
+    localStorage.removeItem(`${passageId}_highlights`);
+    
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.querySelectorAll('.letter-input').forEach(i => i.value = '');
+    document.querySelectorAll('.highlight').forEach(h => {
+        h.parentNode.replaceChild(document.createTextNode(h.textContent), h);
+        h.parentNode.normalize();
+    });
+    noteBox.style.display = 'none';
+    updateStatus();
+}
+
+// Load saved data on page ready
+document.addEventListener('DOMContentLoaded', () => {
+    // Load checkbox answers (11-14)
+    for (let q = 11; q <= 14; q++) {
+        const saved = localStorage.getItem(`${STORAGE_KEY}_q${q}`);
+        if (saved) {
+            const values = saved.split(',');
+            document.querySelectorAll(`input[type="checkbox"][data-q="${q}"]`).forEach(cb => {
+                cb.checked = values.includes(cb.dataset.val);
+                cb.addEventListener('change', () => saveCheckbox(q, cb.dataset.val, cb.checked));
+            });
+        } else {
+            document.querySelectorAll(`input[type="checkbox"][data-q="${q}"]`).forEach(cb => {
+                cb.addEventListener('change', () => saveCheckbox(q, cb.dataset.val, cb.checked));
+            });
+        }
+    }
+    
+    // Load letter answers (15-20)
+    document.querySelectorAll('.letter-input').forEach(inp => {
+        const q = inp.dataset.q;
+        inp.value = localStorage.getItem(`${STORAGE_KEY}_q${q}`) || '';
+        inp.addEventListener('input', () => {
+            inp.value = inp.value.toUpperCase().replace(/[^A-I]/g, '');
+            saveAnswer(q, inp.value);
+        });
+    });
+    
+    updateStatus();
+    loadHighlights();
+});
+</script>
+</body>
+</html>
